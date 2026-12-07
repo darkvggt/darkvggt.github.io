@@ -272,24 +272,10 @@
 
 <!-- Demo videos -->
 <section class="hero teaser">
-  <div style="padding: 2rem 1.5rem;">
-    <div class="columns is-variable is-2">
-      <div class="column">
-        <video autoplay muted loop playsinline preload="metadata" style="width:100%;aspect-ratio:4/3;object-fit:fill;border-radius:12px;">
-          <source src="static/videos/darkvggt-demo1.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="column">
-        <video autoplay muted loop playsinline preload="metadata" style="width:100%;aspect-ratio:4/3;object-fit:fill;border-radius:12px;">
-          <source src="static/videos/darkvggt-demo2.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="column">
-        <video autoplay muted loop playsinline preload="metadata" style="width:100%;aspect-ratio:4/3;object-fit:fill;border-radius:12px;">
-          <source src="static/videos/darkvggt-demo3.mp4" type="video/mp4">
-        </video>
-      </div>
-    </div>
+  <div class="container is-max-widescreen" style="padding: 2rem 1.5rem;">
+    <video autoplay muted loop playsinline preload="metadata" poster="static/images/darkvggt-3d-video-poster.jpg" style="display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#0b0c1a;">
+      <source src="static/videos/darkvggt-3d-video.mp4" type="video/mp4">
+    </video>
   </div>
 </section>
 <div style="text-align:center; padding: 0.5rem 1rem 0.8rem; font-size:1rem; color:#64748b;">
@@ -338,6 +324,26 @@
 <section class="section">
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Qualitative Visualization</h2>
+    <div class="columns is-variable is-2" style="margin:0 1.5rem 0.25rem;">
+      <div class="column">
+        <video autoplay muted loop playsinline preload="metadata" width="1186" height="720" style="display:block;width:100%;height:auto;border-radius:12px;">
+          <source src="static/videos/darkvggt-demo1.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="column">
+        <video autoplay muted loop playsinline preload="metadata" width="1194" height="720" style="display:block;width:100%;height:auto;border-radius:12px;">
+          <source src="static/videos/darkvggt-demo2.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="column">
+        <video autoplay muted loop playsinline preload="metadata" width="1186" height="720" style="display:block;width:100%;height:auto;border-radius:12px;">
+          <source src="static/videos/darkvggt-demo3.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+    <p style="margin:0 2rem 3rem;text-align:center;color:#94a3b8;font-size:0.95rem;line-height:1.6;font-style:italic;">
+      <strong style="color:#fb923c;">RGB + Thermal fusion</strong> recovers clean geometry in a single feed-forward pass.
+    </p>
     <div class="content">
       <figure style="margin-bottom:3rem;">
         <img src="static/images/darkvggt-vis1.png" alt="Qualitative comparison of nighttime 3D geometry estimation" style="width:100%;border-radius:12px;" loading="lazy"/>
@@ -363,9 +369,9 @@
     <h2 class="title is-3 has-text-centered">Methodology</h2>
     <div class="content">
       <figure>
-        <img src="static/images/darkvggt-method.png" alt="Overview of the DarkVGGT framework" style="width:85%;display:block;margin:0 auto;border-radius:12px;" loading="lazy"/>
+        <img src="static/images/darkvggt-method-v3.png" alt="Overview of the DarkVGGT framework" style="width:100%;display:block;margin:0 auto;border-radius:12px;" loading="lazy"/>
         <figcaption style="margin-top:1rem;text-align:left;color:#94a3b8;font-size:0.95rem;line-height:1.6;">
-          <strong style="color:#fb923c;">Overview of the DarkVGGT framework.</strong> DarkVGGT factorizes thermal embeddings into emissive and reflective components using a high-pass (HP) filter and projection branches. Building on this factorization, geometry-shared thermal routing (GSTR) separates shared and private thermal tokens, and selectively injects geometry-relevant thermal content into the RGB stream.
+          <strong style="color:#fb923c;">Overview of the DarkVGGT framework.</strong> DarkVGGT modulates thermal embeddings through content-preserving and high-frequency residual pathways using a high-pass (HP) filter and projection branches. Geometry-shared thermal routing (GSTR) learns shared/private thermal representations and injects gated corrections from the shared latent space into the RGB stream.
         </figcaption>
       </figure>
     </div>
@@ -410,10 +416,10 @@
           <span class="copy-text">Copy</span>
         </button>
       </div>
-      <pre id="bibtex-code"><code>@article{kweon2026darkvggt,
-  title={DarkVGGT: Seeing Through Darkness Using Thermal Geometry without Daylight Tax},
+      <pre id="bibtex-code"><code>@inproceedings{kweon2026darkvggt,
+  title={DarkVGGT: Seeing Through Darkness Using Thermal Geometry},
   author={Kweon, Minseong and Zhao, Wenyuan and Chen, Nuo and Liu, Lulin and Han, Huiwen and Zhu, Zihao and Shakkottai, Srinivas and Tian, Chao and Fan, Zhiwen},
-  journal={arXiv preprint arXiv:2606.11326},
+  booktitle={NeurIPS},
   year={2026}
 }</code></pre>
     </div>
